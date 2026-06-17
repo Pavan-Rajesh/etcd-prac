@@ -39,6 +39,21 @@ func main() {
 		log.Fatal(err)
 	}
 
+	resp, err := cli.Get(
+		context.Background(),
+		"/services/payment-service/instance-1",
+	)
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	log.Printf("Found %d keys\n", resp.Count)
+
+	for _, kv := range resp.Kvs {
+		log.Printf("%s = %s", kv.Key, kv.Value)
+	}
+
 	// Keep lease alive
 	ch, err := cli.KeepAlive(
 		context.Background(),
@@ -51,6 +66,6 @@ func main() {
 	log.Println("payment-service registered")
 
 	for range ch {
-		// Keep lease alive forever
+
 	}
 }
